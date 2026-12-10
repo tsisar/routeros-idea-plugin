@@ -3,8 +3,8 @@ import org.jetbrains.intellij.platform.gradle.models.ProductRelease
 
 plugins {
     id("java")
-    id("org.jetbrains.kotlin.jvm") version "1.9.25"
-    id("org.jetbrains.intellij.platform") version "2.5.0"
+    id("org.jetbrains.kotlin.jvm") version "2.3.21"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
 group = providers.gradleProperty("pluginGroup").get()
@@ -25,7 +25,6 @@ dependencies {
         )
         pluginVerifier()
         zipSigner()
-        instrumentationTools()
     }
     implementation(kotlin("stdlib-jdk8"))
 }
@@ -53,7 +52,7 @@ intellijPlatform {
                 types = listOf(IntelliJPlatformType.IntellijIdeaCommunity)
                 channels = listOf(ProductRelease.Channel.RELEASE)
                 sinceBuild = "241"
-                untilBuild = "252.*"
+                untilBuild = "263.*"
             }
         }
     }
